@@ -46,3 +46,11 @@ The Keccak-256 implementation (Ethereum's hash; not NIST SHA3-256) is verified v
 ## License
 
 MIT
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/address-decoder/
+- 📝 記事: https://qiita.com/sen-ltd/items/a6127dcb0392a7768ac7
+- 📝 dev.to: https://dev.to/sendotltd/three-address-checksums-three-engineering-philosophies-verifying-base58check-bech32m-and-59kp
+<!-- /sen-publish:links -->
