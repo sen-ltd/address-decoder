@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>address-decoder</title>
+    <meta name="description" content="Paste a Bitcoin or Ethereum address and see its byte-level breakdown — Base58Check, Bech32, EIP-55 — verified locally with no external calls." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>address-decoder</h1>
+        <p class="lede">
+          Paste a Bitcoin or Ethereum address and see its byte-level
+          breakdown. Verifies <strong>Base58Check</strong> double-SHA256
+          checksums, <strong>EIP-55</strong> mixed-case checksums, and
+          <strong>Bech32 / Bech32m</strong> polymod — all locally,
+          no network calls.
+        </p>
+      </header>
+
+      <section class="input">
+        <label for="addr">Address</label>
+        <input
+          id="addr"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa, bc1q…, 0x52908400…" />
+
+        <div class="examples">
+          <span>Try:</span>
+          <button type="button" data-example="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa">BTC Genesis (P2PKH)</button>
+          <button type="button" data-example="3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy">BTC P2SH</button>
+          <button type="button" data-example="bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4">SegWit v0 (P2WPKH)</button>
+          <button type="button" data-example="bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0">Taproot (P2TR)</button>
+          <button type="button" data-example="0x52908400098527886E0F7030069857D2E4169EE7">ETH (EIP-55)</button>
+          <button type="button" data-example="0xde709f2102306220921060314715629080e2fb77">ETH (lowercase)</button>
+        </div>
+      </section>
+
+      <section id="results" class="results"></section>
+
+      <footer>
+        <p>
+          Open source —
+          <a href="https://github.com/sen-ltd/address-decoder">code on GitHub</a>.
+          Decoders in <code>decoder.js</code>; Keccak-256 (Ethereum's hash,
+          NOT NIST SHA3) in <code>keccak256.js</code>; tested against the
+          official EIP-55 vectors and BIP-0173 / BIP-0350 reference vectors.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
